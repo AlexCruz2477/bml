@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Lock ❤️ Alex y Leydiesky</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#021024,#052659,#5483B3);
+overflow:hidden;color:white;height:100vh
+}
+.screen{position:absolute;inset:0;display:none;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px}
+.active{display:flex}
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:25px;border-radius:20px;max-width:800px;
+box-shadow:0 0 25px rgba(255,255,255,.15)
+}
+h1,h2,p{margin:10px 0}
+button{
+padding:14px 28px;border:none;border-radius:12px;
+cursor:pointer;font-size:18px;margin:10px
+}
+#yes{background:#00d26a;color:white}
+#no{background:#d64545;color:white}
+#typewriter{min-height:220px;line-height:1.7}
+.float{
+position:absolute;
+animation:rise 8s linear forwards;
+pointer-events:none
+}
+@keyframes rise{
+from{transform:translateY(100vh);opacity:1}
+to{transform:translateY(-120px);opacity:0}
+}
+.bachira{
+position:absolute;
+right:-50px;
+bottom:0;
+height:90%;
+opacity:.12;
+pointer-events:none;
+}
+.count{
+font-size:100px;
+font-weight:bold;
+text-shadow:0 0 20px white;
+}
+.final{
+font-size:22px;
+line-height:1.8;
+}
+</style>
+</head>
+<body>
+
+<!-- CAMBIA "tu-musica.mp3" POR TU CANCIÓN -->
+<audio id="music" loop>
+<source src="MBL.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CAMBIA "bachira.png" POR TU IMAGEN DE BACHIRA -->
+<img src="bachira.png" class="bachira">
+
+<div id="inicio" class="screen active">
+<div class="card">
+<h1>⚽ BLUE LOCK PROJECT ❤️</h1>
+<p>Hay partidos que se juegan una sola vez...</p>
+<button onclick="startStory()">INICIAR</button>
+</div>
+</div>
+
+<div id="historia" class="screen">
+<div class="card">
+<h2 id="typewriter"></h2>
+</div>
+</div>
+
+<div id="contador" class="screen">
+<div class="count" id="count">5</div>
+</div>
+
+<div id="pregunta" class="screen">
+<div class="card">
+<h1>💙 Leydiesky 💙</h1>
+<p>Si esta fuera nuestra propia historia...<br>¿Te gustaría ser Mi Novia?</p>
+<button id="yes" onclick="answer('SI')">❤️ Sí</button>
+<button id="no" onclick="answer('NO')">⚽ No</button>
+</div>
+</div>
+
+<div id="resultado" class="screen">
+<div class="card final" id="finalText"></div>
+</div>
+
+<script>
+
+
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function particles(){
+setInterval(()=>{
+let e=document.createElement('div');
+e.className='float';
+e.innerHTML=Math.random()>.5?'❤️':'⚽';
+e.style.left=Math.random()*100+'vw';
+e.style.fontSize=(20+Math.random()*30)+'px';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),8000);
+},350);
+}
+
+const story=`En Blue Lock, Bachira siempre buscó a alguien capaz de entender su juego.
+
+Alguien que pudiera correr a su lado sin miedo.
+
+Y aunque esto no es un campo de fútbol...
+
+también encontré a alguien que hizo mis días más especiales.
+
+Alguien que convirtió conversaciones simples en recuerdos importantes.
+
+Alguien que logró sacarme una sonrisa incluso en momentos inesperados.
+
+Esa persona eres tú, Leydiesky. 💙`;
+
+function startStory(){
+document.getElementById("music").play().catch(()=>{});
+particles();
+show('historia');
+
+let i=0;
+const target=document.getElementById('typewriter');
+
+(function type(){
+if(i<story.length){
+target.innerHTML+=story.charAt(i);
+i++;
+setTimeout(type,45);
+}else{
+setTimeout(startCount,2500);
+}
+})();
+}
+
+function startCount(){
+show('contador');
+let n=5;
+let el=document.getElementById('count');
+el.textContent=n;
+
+let timer=setInterval(()=>{
+n--;
+el.textContent=n;
+if(n<=0){
+clearInterval(timer);
+setTimeout(()=>show('pregunta'),700);
+}
+},1000);
+}
+
+function answer(resp){
+// sendMail(resp);
+
+show('resultado');
+
+if(resp==="SI"){
+document.getElementById('finalText').innerHTML=`
+<h1>❤️ Alex & Leydiesky ❤️</h1>
+
+<p>
+Gracias por elegir continuar.
+<br><br>
+Quizá no somos personajes de anime.
+Quizá no existe un estadio lleno observándonos.
+Pero para mí, cada momento compartido contigo ha valido la pena.
+<br><br>
+Como Bachira encontró a alguien con quien disfrutar el juego,
+yo encontré a alguien con quien disfruto cada conversación,
+cada risa y cada recuerdo.
+<br><br>
+Gracias por darme la oportunidad de seguir escribiendo esta historia contigo.
+⚽💙
+</p>
+
+<h2>
+"Algunas personas aparecen por casualidad,
+pero se vuelven especiales por todo lo que nos hacen sentir."
+</h2>
+`;
+}else{
+document.getElementById('finalText').innerHTML=`
+<h1>⚽ Gracias, Leydiesky 💙</h1>
+
+<p>
+No todas las historias terminan de la forma que imaginamos.
+Y está bien.
+<br><br>
+Al igual que en Blue Lock,
+cada jugador sigue el camino que considera correcto.
+<br><br>
+Quiero agradecerte por cada conversación,
+cada sonrisa y cada recuerdo compartido.
+Nada de eso desaparece.
+Simplemente se convierte en parte de una etapa especial.
+<br><br>
+Te deseo felicidad, éxitos y muchos momentos bonitos en los capítulos que están por venir.
+</p>
+
+<h2>
+"Algunas personas permanecen para siempre.
+Otras permanecen en los recuerdos.
+Ambas son importantes."
+</h2>
+`;
+}
+}
+</script>
+
+</body>
+</html>
